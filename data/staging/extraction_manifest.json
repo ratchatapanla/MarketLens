@@ -1,0 +1,200 @@
+{
+  "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+  "sources": [
+    {
+      "extraction_timestamp": "2026-12-15T07:15:40+00:00",
+      "source_name": "olist_customers_dataset.csv",
+      "source_path": "data/raw/olist_customers_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 99441,
+      "column_count": 5,
+      "record_count": null,
+      "file_size_bytes": 9033957,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:40+00:00",
+      "source_name": "olist_geolocation_dataset.csv",
+      "source_path": "data/raw/olist_geolocation_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 1000163,
+      "column_count": 5,
+      "record_count": null,
+      "file_size_bytes": 61273883,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:40+00:00",
+      "source_name": "olist_order_items_dataset.csv",
+      "source_path": "data/raw/olist_order_items_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 112650,
+      "column_count": 7,
+      "record_count": null,
+      "file_size_bytes": 15438671,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "olist_order_payments_dataset.csv",
+      "source_path": "data/raw/olist_order_payments_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 103886,
+      "column_count": 5,
+      "record_count": null,
+      "file_size_bytes": 5777138,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "olist_order_reviews_dataset.csv",
+      "source_path": "data/raw/olist_order_reviews_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 99224,
+      "column_count": 7,
+      "record_count": null,
+      "file_size_bytes": 14451670,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "olist_orders_dataset.csv",
+      "source_path": "data/raw/olist_orders_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 99441,
+      "column_count": 8,
+      "record_count": null,
+      "file_size_bytes": 17654914,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "olist_products_dataset.csv",
+      "source_path": "data/raw/olist_products_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 32951,
+      "column_count": 9,
+      "record_count": null,
+      "file_size_bytes": 2379446,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "olist_sellers_dataset.csv",
+      "source_path": "data/raw/olist_sellers_dataset.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 3095,
+      "column_count": 4,
+      "record_count": null,
+      "file_size_bytes": 174703,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "product_category_name_translation.csv",
+      "source_path": "data/raw/product_category_name_translation.csv",
+      "source_url": null,
+      "status": "success",
+      "row_count": 71,
+      "column_count": 2,
+      "record_count": null,
+      "file_size_bytes": 2613,
+      "error_message": null
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "Nager.Date public holidays 2018",
+      "source_path": "data/raw/holidays/public_holidays_2018.json",
+      "source_url": "https://date.nager.at/api/v3/PublicHolidays/2018/BR",
+      "status": "verified_existing",
+      "row_count": 14,
+      "column_count": 9,
+      "record_count": 14,
+      "file_size_bytes": 2552,
+      "error_message": null,
+      "verification_status": "verified",
+      "response_details": {
+        "root_structure": "list",
+        "fields": [
+          "date",
+          "localName",
+          "name",
+          "countryCode",
+          "fixed",
+          "global",
+          "counties",
+          "launchYear",
+          "types"
+        ],
+        "country_codes": [
+          "BR"
+        ],
+        "years": [
+          "2018"
+        ],
+        "previous_manifest_url_matches_config": true
+      }
+    },
+    {
+      "extraction_timestamp": "2026-12-15T07:15:41+00:00",
+      "source_name": "IBGE SIDRA estimated population 2018 (n3)",
+      "source_path": "data/raw/ibge/ibge_population_2018.json",
+      "source_url": "https://apisidra.ibge.gov.br/values/t/6579/n3/all/v/9324/p/2018",
+      "status": "verified_existing",
+      "row_count": 27,
+      "column_count": 11,
+      "record_count": 27,
+      "file_size_bytes": 7745,
+      "error_message": null,
+      "verification_status": "verified",
+      "response_details": {
+        "root_structure": "list",
+        "config_url_matches_payload": true,
+        "list_item_count_including_header": 28,
+        "fields": [
+          "NC",
+          "NN",
+          "MC",
+          "MN",
+          "V",
+          "D1C",
+          "D1N",
+          "D2C",
+          "D2N",
+          "D3C",
+          "D3N"
+        ],
+        "previous_manifest_url_matches_config": true,
+        "table_code_is_in_response_body": false,
+        "geographic_level": "Unidade da Federação",
+        "geographic_units": "Acre; Alagoas; Amapá; Amazonas; Bahia; Ceará; Distrito Federal; Espírito Santo; Goiás; Maranhão; Mato Grosso; Mato Grosso do Sul; Minas Gerais; Paraná; Paraíba; Pará; Pernambuco; Piauí; Rio Grande do Norte; Rio Grande do Sul; Rio de Janeiro; Rondônia; Roraima; Santa Catarina; Sergipe; São Paulo; Tocantins",
+        "variable_name": "População residente estimada",
+        "unit": "Pessoas",
+        "reference_year": "2018",
+        "table_code_from_config_url": "6579",
+        "territory_selector_from_config_url": [
+          "n3",
+          "all"
+        ],
+        "variable_code_from_config_url": "9324",
+        "period_from_config_url": "2018"
+      }
+    }
+  ],
+  "summary": {
+    "source_count": 11,
+    "success_count": 9,
+    "failed_count": 0,
+    "skipped_existing_count": 0,
+    "verified_existing_count": 2,
+    "not_attempted_count": 0
+  }
+}

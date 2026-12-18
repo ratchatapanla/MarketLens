@@ -1,0 +1,47 @@
+{
+  "staging": {
+    "stg_customers": 99441,
+    "stg_geolocation": 1000163,
+    "stg_order_items": 112650,
+    "stg_order_payments": 103886,
+    "stg_order_reviews": 99224,
+    "stg_orders": 99441,
+    "stg_products": 32951,
+    "stg_sellers": 3095,
+    "stg_product_category_name_translation": 71,
+    "stg_public_holidays_2018": 14,
+    "stg_ibge_population_2018": 27
+  },
+  "scd_mart": {
+    "customer_scd2_versions": 95662,
+    "customer_scd2_multi_version_entities": 235,
+    "sales_rows_without_customer_version": 0,
+    "mart_sales_detail_rows": 21090,
+    "aggregate_rows": 1283,
+    "aggregate_reduction_percent": 98.86,
+    "fact_sales_rows": 112650,
+    "fact_sales_gross_revenue": 15843553.24,
+    "aggregate_gross_revenue": 15843553.24,
+    "aggregate_revenue_delta": 0.0
+  },
+  "gross_brl": {
+    "stg_order_items": "15843553.24",
+    "fact_sales": "15843553.24",
+    "mart_sales_detail": "15843553.24",
+    "agg_monthly_category_sales": "15843553.24"
+  },
+  "olap_rows": {
+    "01_monthly_revenue_trend": 24,
+    "02_top_product_categories": 10,
+    "03_sales_by_customer_state": 23,
+    "04_customer_purchasing_behavior": 20,
+    "05_top_sellers_by_revenue": 10,
+    "06_holiday_vs_non_holiday_sales": 2,
+    "07_order_status_distribution": 7,
+    "08_review_score_analysis": 114,
+    "09_dice": 258,
+    "10_pivot": 27,
+    "11_drill_window": 24,
+    "12_population": 27
+  }
+}

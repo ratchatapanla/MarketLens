@@ -1,0 +1,96 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_SALES : date_key
+    DIM_PRODUCT ||--o{ FACT_SALES : product_key
+    DIM_CUSTOMER ||--o{ FACT_SALES : customer_key
+    DIM_SELLER ||--o{ FACT_SALES : seller_key
+    DIM_GEOGRAPHY ||--o{ FACT_SALES : geography_key
+    DIM_ORDER_STATUS ||--o{ FACT_SALES : status_key
+
+    DIM_DATE ||--o{ FACT_PAYMENT : date_key
+    DIM_CUSTOMER ||--o{ FACT_PAYMENT : customer_key
+    DIM_ORDER_STATUS ||--o{ FACT_PAYMENT : status_key
+
+    DIM_DATE ||--o{ FACT_REVIEW : review_date_key
+    DIM_CUSTOMER ||--o{ FACT_REVIEW : customer_key
+    DIM_ORDER_STATUS ||--o{ FACT_REVIEW : status_key
+
+    DIM_DATE {
+        INTEGER date_key PK
+        DATE full_date
+        SMALLINT year
+        TINYINT quarter
+        TINYINT month
+        VARCHAR month_name
+        TINYINT day_of_month
+        VARCHAR day_of_week
+        BOOLEAN is_weekend
+        BOOLEAN is_public_holiday
+        VARCHAR holiday_name
+    }
+    DIM_PRODUCT {
+        BIGINT product_key PK
+        VARCHAR product_id
+        VARCHAR category_name
+        VARCHAR category_name_english
+    }
+    DIM_CUSTOMER {
+        BIGINT customer_key PK
+        VARCHAR customer_id
+        VARCHAR customer_unique_id
+        VARCHAR customer_state
+    }
+    DIM_SELLER {
+        BIGINT seller_key PK
+        VARCHAR seller_id
+        VARCHAR seller_state
+    }
+    DIM_GEOGRAPHY {
+        BIGINT geography_key PK
+        VARCHAR postal_prefix
+        VARCHAR city
+        VARCHAR state_code
+        DOUBLE latitude
+        DOUBLE longitude
+    }
+    DIM_ORDER_STATUS {
+        BIGINT status_key PK
+        VARCHAR status_code
+        VARCHAR status_label
+    }
+    FACT_SALES {
+        BIGINT sales_key PK
+        INTEGER date_key FK
+        BIGINT product_key FK
+        BIGINT customer_key FK
+        BIGINT seller_key FK
+        BIGINT geography_key FK
+        BIGINT status_key FK
+        VARCHAR order_id
+        INTEGER order_item_id
+        SMALLINT quantity
+        DECIMAL price
+        DECIMAL freight_value
+        DECIMAL revenue
+    }
+    FACT_PAYMENT {
+        BIGINT payment_key PK
+        INTEGER date_key FK
+        BIGINT customer_key FK
+        BIGINT status_key FK
+        VARCHAR order_id
+        INTEGER payment_sequential
+        VARCHAR payment_type
+        INTEGER payment_installments
+        DECIMAL payment_value
+    }
+    FACT_REVIEW {
+        BIGINT review_key PK
+        INTEGER review_date_key FK
+        BIGINT customer_key FK
+        BIGINT status_key FK
+        VARCHAR review_id
+        VARCHAR order_id
+        TINYINT review_score
+        VARCHAR review_comment_title
+        VARCHAR review_comment_message
+    }

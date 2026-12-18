@@ -1,0 +1,127 @@
+﻿file,metric,value,details
+olist_customers_dataset.csv,row_count,99441,
+olist_customers_dataset.csv,column_count,5,customer_id: str; customer_unique_id: str; customer_zip_code_prefix: int64; customer_city: str; customer_state: str
+olist_customers_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_customers_dataset.csv,missing:customer_id,0,0.0000%
+olist_customers_dataset.csv,missing:customer_unique_id,0,0.0000%
+olist_customers_dataset.csv,missing:customer_zip_code_prefix,0,0.0000%
+olist_customers_dataset.csv,missing:customer_city,0,0.0000%
+olist_customers_dataset.csv,missing:customer_state,0,0.0000%
+olist_customers_dataset.csv,candidate_pk_null_rows,0,customer_id
+olist_customers_dataset.csv,candidate_pk_duplicate_rows,0,customer_id
+olist_geolocation_dataset.csv,row_count,1000163,
+olist_geolocation_dataset.csv,column_count,5,geolocation_zip_code_prefix: int64; geolocation_lat: float64; geolocation_lng: float64; geolocation_city: str; geolocation_state: str
+olist_geolocation_dataset.csv,duplicate_rows,261831,Exact duplicate records across all columns
+olist_geolocation_dataset.csv,missing:geolocation_zip_code_prefix,0,0.0000%
+olist_geolocation_dataset.csv,missing:geolocation_lat,0,0.0000%
+olist_geolocation_dataset.csv,missing:geolocation_lng,0,0.0000%
+olist_geolocation_dataset.csv,missing:geolocation_city,0,0.0000%
+olist_geolocation_dataset.csv,missing:geolocation_state,0,0.0000%
+olist_geolocation_dataset.csv,candidate_pk_status,No single/composite PK asserted,Review business grain; geolocation and reviews may contain repeated business keys
+olist_order_items_dataset.csv,row_count,112650,
+olist_order_items_dataset.csv,column_count,7,order_id: str; order_item_id: int64; product_id: str; seller_id: str; shipping_limit_date: str; price: float64; freight_value: float64
+olist_order_items_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_order_items_dataset.csv,missing:order_id,0,0.0000%
+olist_order_items_dataset.csv,missing:order_item_id,0,0.0000%
+olist_order_items_dataset.csv,missing:product_id,0,0.0000%
+olist_order_items_dataset.csv,missing:seller_id,0,0.0000%
+olist_order_items_dataset.csv,missing:shipping_limit_date,0,0.0000%
+olist_order_items_dataset.csv,missing:price,0,0.0000%
+olist_order_items_dataset.csv,missing:freight_value,0,0.0000%
+olist_order_items_dataset.csv,candidate_pk_null_rows,0,"order_id, order_item_id"
+olist_order_items_dataset.csv,candidate_pk_duplicate_rows,0,"order_id, order_item_id"
+olist_order_payments_dataset.csv,row_count,103886,
+olist_order_payments_dataset.csv,column_count,5,order_id: str; payment_sequential: int64; payment_type: str; payment_installments: int64; payment_value: float64
+olist_order_payments_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_order_payments_dataset.csv,missing:order_id,0,0.0000%
+olist_order_payments_dataset.csv,missing:payment_sequential,0,0.0000%
+olist_order_payments_dataset.csv,missing:payment_type,0,0.0000%
+olist_order_payments_dataset.csv,missing:payment_installments,0,0.0000%
+olist_order_payments_dataset.csv,missing:payment_value,0,0.0000%
+olist_order_payments_dataset.csv,candidate_pk_null_rows,0,"order_id, payment_sequential"
+olist_order_payments_dataset.csv,candidate_pk_duplicate_rows,0,"order_id, payment_sequential"
+olist_order_reviews_dataset.csv,row_count,99224,
+olist_order_reviews_dataset.csv,column_count,7,review_id: str; order_id: str; review_score: int64; review_comment_title: str; review_comment_message: str; review_creation_date: str; review_answer_timestamp: str
+olist_order_reviews_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_order_reviews_dataset.csv,missing:review_id,0,0.0000%
+olist_order_reviews_dataset.csv,missing:order_id,0,0.0000%
+olist_order_reviews_dataset.csv,missing:review_score,0,0.0000%
+olist_order_reviews_dataset.csv,missing:review_comment_title,87656,88.3415%
+olist_order_reviews_dataset.csv,missing:review_comment_message,58247,58.7025%
+olist_order_reviews_dataset.csv,missing:review_creation_date,0,0.0000%
+olist_order_reviews_dataset.csv,missing:review_answer_timestamp,0,0.0000%
+olist_order_reviews_dataset.csv,candidate_pk_status,No single/composite PK asserted,Review business grain; geolocation and reviews may contain repeated business keys
+olist_orders_dataset.csv,row_count,99441,
+olist_orders_dataset.csv,column_count,8,order_id: str; customer_id: str; order_status: str; order_purchase_timestamp: str; order_approved_at: str; order_delivered_carrier_date: str; order_delivered_customer_date: str; order_estimated_delivery_date: str
+olist_orders_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_orders_dataset.csv,missing:order_id,0,0.0000%
+olist_orders_dataset.csv,missing:customer_id,0,0.0000%
+olist_orders_dataset.csv,missing:order_status,0,0.0000%
+olist_orders_dataset.csv,missing:order_purchase_timestamp,0,0.0000%
+olist_orders_dataset.csv,missing:order_approved_at,160,0.1609%
+olist_orders_dataset.csv,missing:order_delivered_carrier_date,1783,1.7930%
+olist_orders_dataset.csv,missing:order_delivered_customer_date,2965,2.9817%
+olist_orders_dataset.csv,missing:order_estimated_delivery_date,0,0.0000%
+olist_orders_dataset.csv,candidate_pk_null_rows,0,order_id
+olist_orders_dataset.csv,candidate_pk_duplicate_rows,0,order_id
+olist_products_dataset.csv,row_count,32951,
+olist_products_dataset.csv,column_count,9,product_id: str; product_category_name: str; product_name_lenght: float64; product_description_lenght: float64; product_photos_qty: float64; product_weight_g: float64; product_length_cm: float64; product_height_cm: float64; product_width_cm: float64
+olist_products_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_products_dataset.csv,missing:product_id,0,0.0000%
+olist_products_dataset.csv,missing:product_category_name,610,1.8512%
+olist_products_dataset.csv,missing:product_name_lenght,610,1.8512%
+olist_products_dataset.csv,missing:product_description_lenght,610,1.8512%
+olist_products_dataset.csv,missing:product_photos_qty,610,1.8512%
+olist_products_dataset.csv,missing:product_weight_g,2,0.0061%
+olist_products_dataset.csv,missing:product_length_cm,2,0.0061%
+olist_products_dataset.csv,missing:product_height_cm,2,0.0061%
+olist_products_dataset.csv,missing:product_width_cm,2,0.0061%
+olist_products_dataset.csv,candidate_pk_null_rows,0,product_id
+olist_products_dataset.csv,candidate_pk_duplicate_rows,0,product_id
+olist_sellers_dataset.csv,row_count,3095,
+olist_sellers_dataset.csv,column_count,4,seller_id: str; seller_zip_code_prefix: int64; seller_city: str; seller_state: str
+olist_sellers_dataset.csv,duplicate_rows,0,Exact duplicate records across all columns
+olist_sellers_dataset.csv,missing:seller_id,0,0.0000%
+olist_sellers_dataset.csv,missing:seller_zip_code_prefix,0,0.0000%
+olist_sellers_dataset.csv,missing:seller_city,0,0.0000%
+olist_sellers_dataset.csv,missing:seller_state,0,0.0000%
+olist_sellers_dataset.csv,candidate_pk_null_rows,0,seller_id
+olist_sellers_dataset.csv,candidate_pk_duplicate_rows,0,seller_id
+product_category_name_translation.csv,row_count,71,
+product_category_name_translation.csv,column_count,2,product_category_name: str; product_category_name_english: str
+product_category_name_translation.csv,duplicate_rows,0,Exact duplicate records across all columns
+product_category_name_translation.csv,missing:product_category_name,0,0.0000%
+product_category_name_translation.csv,missing:product_category_name_english,0,0.0000%
+product_category_name_translation.csv,candidate_pk_null_rows,0,product_category_name
+product_category_name_translation.csv,candidate_pk_duplicate_rows,0,product_category_name
+olist_customers_dataset.csv,relationship:customer_unique_id->olist_customers_dataset.csv.customer_unique_id,informational,Identity grouping field; many customer_id values can share it
+olist_order_items_dataset.csv,orphan_fk:order_id->olist_orders_dataset.csv.order_id,0,order header
+olist_order_items_dataset.csv,orphan_fk:product_id->olist_products_dataset.csv.product_id,0,product
+olist_order_items_dataset.csv,orphan_fk:seller_id->olist_sellers_dataset.csv.seller_id,0,seller
+olist_order_payments_dataset.csv,orphan_fk:order_id->olist_orders_dataset.csv.order_id,0,order header
+olist_order_reviews_dataset.csv,orphan_fk:order_id->olist_orders_dataset.csv.order_id,0,order header
+olist_orders_dataset.csv,orphan_fk:customer_id->olist_customers_dataset.csv.customer_id,0,customer
+olist_orders_dataset.csv,invalid_date:order_purchase_timestamp,0,Non-null source values that could not be parsed
+olist_orders_dataset.csv,date_range:order_purchase_timestamp,2016-09-04 21:15:19 to 2018-10-17 17:30:18,
+olist_orders_dataset.csv,invalid_date:order_delivered_carrier_date,0,Non-null source values that could not be parsed
+olist_orders_dataset.csv,date_range:order_delivered_carrier_date,2016-10-08 10:34:01 to 2018-09-11 19:48:28,
+olist_orders_dataset.csv,invalid_date:order_delivered_customer_date,0,Non-null source values that could not be parsed
+olist_orders_dataset.csv,date_range:order_delivered_customer_date,2016-10-11 13:46:32 to 2018-10-17 13:22:46,
+olist_orders_dataset.csv,invalid_date:order_estimated_delivery_date,0,Non-null source values that could not be parsed
+olist_orders_dataset.csv,date_range:order_estimated_delivery_date,2016-09-30 00:00:00 to 2018-11-12 00:00:00,
+olist_orders_dataset.csv,chronology:order_delivered_carrier_date_before_order_purchase_timestamp,166,Expected order_delivered_carrier_date >= order_purchase_timestamp
+olist_orders_dataset.csv,chronology:order_delivered_customer_date_before_order_delivered_carrier_date,23,Expected order_delivered_customer_date >= order_delivered_carrier_date
+olist_order_items_dataset.csv,anomaly:price:negative,0,Value below zero
+olist_order_items_dataset.csv,anomaly:freight_value:negative,0,Value below zero
+olist_order_items_dataset.csv,anomaly:order_item_id:non_positive,0,Expected positive integer/value
+olist_order_payments_dataset.csv,anomaly:payment_value:negative,0,Value below zero
+olist_order_payments_dataset.csv,anomaly:payment_sequential:non_positive,0,Expected positive integer/value
+olist_order_payments_dataset.csv,anomaly:payment_installments:negative,0,Value below zero
+olist_order_reviews_dataset.csv,anomaly:review_score:outside_1_5,0,"Expected review score in [1, 5]"
+olist_products_dataset.csv,anomaly:product_name_lenght:negative,0,Value below zero
+olist_products_dataset.csv,anomaly:product_description_lenght:negative,0,Value below zero
+olist_products_dataset.csv,anomaly:product_photos_qty:negative,0,Value below zero
+olist_products_dataset.csv,anomaly:product_weight_g:negative,0,Value below zero
+olist_products_dataset.csv,anomaly:product_length_cm:negative,0,Value below zero
+olist_products_dataset.csv,anomaly:product_height_cm:negative,0,Value below zero
+olist_products_dataset.csv,anomaly:product_width_cm:negative,0,Value below zero

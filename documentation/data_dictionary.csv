@@ -1,0 +1,74 @@
+Table Name,Column Name,Data Type,Description,Key Type,Nullable
+dim_date,date_key,INTEGER,YYYYMMDD calendar surrogate key with 0 reserved for unknown,PK,NO
+dim_date,full_date,DATE,Calendar date,UNIQUE natural attribute,YES
+dim_date,year,SMALLINT,Calendar year,,YES
+dim_date,quarter,TINYINT,Calendar quarter 1 to 4,,YES
+dim_date,month,TINYINT,Calendar month 1 to 12,,YES
+dim_date,month_name,VARCHAR,Calendar month name,,YES
+dim_date,day_of_month,TINYINT,Day number in month,,YES
+dim_date,day_of_week,VARCHAR,Weekday name,,YES
+dim_date,is_weekend,BOOLEAN,Weekend indicator,,YES
+dim_date,is_public_holiday,BOOLEAN,Validated national or global public holiday indicator; unknown until sourced,,YES
+dim_date,holiday_name,VARCHAR,Validated holiday name; may be multiple and require bridge design,,YES
+dim_product,product_key,BIGINT,Warehouse surrogate key with 0 reserved for unknown,PK,NO
+dim_product,product_id,VARCHAR,Olist product business identifier,Source natural key,YES
+dim_product,category_name,VARCHAR,Original product_category_name; null or unmatched mapped to Unknown member attribute,,YES
+dim_product,category_name_english,VARCHAR,Translation from product_category_name_translation; not inferred,,YES
+dim_product,name_length,INTEGER,Source product_name_lenght; nullable,,YES
+dim_product,description_length,INTEGER,Source product_description_lenght; nullable,,YES
+dim_product,photos_qty,INTEGER,Source product_photos_qty; nullable,,YES
+dim_product,weight_g,INTEGER,Product weight grams; nullable,,YES
+dim_product,length_cm,INTEGER,Product length centimeters; nullable,,YES
+dim_product,height_cm,INTEGER,Product height centimeters; nullable,,YES
+dim_product,width_cm,INTEGER,Product width centimeters; nullable,,YES
+dim_customer,customer_key,BIGINT,Warehouse surrogate key with 0 reserved for unknown,PK,NO
+dim_customer,customer_id,VARCHAR,Olist customer identifier; order FK target,Source natural key,YES
+dim_customer,customer_unique_id,VARCHAR,Customer grouping identifier; not unique per customer row,,YES
+dim_customer,postal_prefix,VARCHAR,Customer ZIP prefix preserved as text in warehouse,,YES
+dim_customer,city,VARCHAR,Customer city,,YES
+dim_customer,state_code,VARCHAR,Customer state abbreviation,,YES
+dim_seller,seller_key,BIGINT,Warehouse surrogate key with 0 reserved for unknown,PK,NO
+dim_seller,seller_id,VARCHAR,Olist seller identifier,Source natural key,YES
+dim_seller,postal_prefix,VARCHAR,Seller ZIP prefix preserved as text in warehouse,,YES
+dim_seller,city,VARCHAR,Seller city,,YES
+dim_seller,state_code,VARCHAR,Seller state abbreviation,,YES
+dim_geography,geography_key,BIGINT,Warehouse surrogate key with 0 reserved for unknown,PK,NO
+dim_geography,postal_prefix,VARCHAR,Customer postal prefix used for geography resolution; text preserves leading zero,,YES
+dim_geography,city,VARCHAR,Resolved city; no arbitrary selection across geolocation conflicts,,YES
+dim_geography,state_code,VARCHAR,Resolved state code; customer geography role,,YES
+dim_geography,latitude,DOUBLE,Coordinate only where postal-prefix mapping is validated and unambiguous,,YES
+dim_geography,longitude,DOUBLE,Coordinate only where postal-prefix mapping is validated and unambiguous,,YES
+dim_order_status,status_key,BIGINT,Warehouse surrogate key with 0 reserved for unknown,PK,NO
+dim_order_status,status_code,VARCHAR,Observed Olist order_status source code,Source natural key,YES
+dim_order_status,status_label,VARCHAR,Human-readable label only when verified,,YES
+fact_sales,sales_key,BIGINT,Warehouse generated row surrogate,PK,NO
+fact_sales,date_key,INTEGER,Order purchase date,FK dim_date,NO
+fact_sales,product_key,BIGINT,Product dimension member including unknown 0,FK dim_product,NO
+fact_sales,customer_key,BIGINT,Customer dimension member including unknown 0,FK dim_customer,NO
+fact_sales,seller_key,BIGINT,Seller dimension member including unknown 0,FK dim_seller,NO
+fact_sales,geography_key,BIGINT,Customer geography member including unknown 0,FK dim_geography,NO
+fact_sales,status_key,BIGINT,Order status member including unknown 0,FK dim_order_status,NO
+fact_sales,order_id,VARCHAR,Source order identifier retained as degenerate dimension,,NO
+fact_sales,order_item_id,INTEGER,Source order item ordinal within order,,NO
+fact_sales,quantity,SMALLINT,Always 1 because source grain is one row per item and has no quantity field,,NO
+fact_sales,price,"DECIMAL(12,2)",Olist order item price,,NO
+fact_sales,freight_value,"DECIMAL(12,2)",Olist order item freight,,NO
+fact_sales,revenue,"DECIMAL(12,2)",price plus freight_value; gross amount not profit,Derived measure,NO
+fact_payment,payment_key,BIGINT,Warehouse generated row surrogate,PK,NO
+fact_payment,date_key,INTEGER,Order purchase date; payment source has no payment timestamp,FK dim_date,NO
+fact_payment,customer_key,BIGINT,Customer associated through order header,FK dim_customer,NO
+fact_payment,status_key,BIGINT,Order status associated through order header,FK dim_order_status,NO
+fact_payment,order_id,VARCHAR,Source order identifier retained for traceability,,NO
+fact_payment,payment_sequential,INTEGER,Payment sequence within order; composite source candidate with order_id,,NO
+fact_payment,payment_type,VARCHAR,Payment method/type,,YES
+fact_payment,payment_installments,INTEGER,Installment count,,YES
+fact_payment,payment_value,"DECIMAL(12,2)",Payment source amount; payment-grain measure,,YES
+fact_review,review_key,BIGINT,Warehouse generated row surrogate because source uniqueness is unproven,PK,NO
+fact_review,review_date_key,INTEGER,Review creation date,FK dim_date,NO
+fact_review,customer_key,BIGINT,Customer associated through order header,FK dim_customer,NO
+fact_review,status_key,BIGINT,Order status associated through order header,FK dim_order_status,NO
+fact_review,review_id,VARCHAR,Source review identifier retained but not asserted unique,,YES
+fact_review,order_id,VARCHAR,Source order identifier retained for traceability,,NO
+fact_review,review_score,TINYINT,Source review score expected from 1 through 5,,NO
+fact_review,review_comment_title,VARCHAR,Optional source review title,,YES
+fact_review,review_comment_message,VARCHAR,Optional source review text,,YES

@@ -1,0 +1,48 @@
+Source File,Source Column,Target Table,Target Column,Transformation Rule
+olist_orders_dataset.csv,order_purchase_timestamp,dim_date,full_date,Parse timestamp and use DATE portion; generate date_key YYYYMMDD
+Derived from order_purchase_timestamp,DATE,dim_date,date_key,Encode YYYYMMDD; unknown member key 0
+Derived from calendar date,calendar attributes,dim_date,year/quarter/month/month_name/day_of_month/day_of_week/is_weekend,Derive deterministically from full_date
+Nager.Date API,date/countryCode/global/name,dim_date,full_date/is_public_holiday/holiday_name,Only validated BR national/global dates; preserve unknown until sourced; regional scope requires verified mapping
+olist_products_dataset.csv,product_id,dim_product,product_id,Preserve source identifier; lookup generated product_key
+olist_products_dataset.csv,product_category_name,dim_product,category_name,Preserve source value; null maps to unknown category attribute/member
+product_category_name_translation.csv,product_category_name,dim_product,category_name,Left join on exact category string; do not fuzzy match
+product_category_name_translation.csv,product_category_name_english,dim_product,category_name_english,Populate only on exact source category match; otherwise NULL
+olist_products_dataset.csv,product_name_lenght,dim_product,name_length,Rename source typo to name_length; nullable INTEGER
+olist_products_dataset.csv,product_description_lenght,dim_product,description_length,Rename source typo to description_length; nullable INTEGER
+olist_products_dataset.csv,product_photos_qty,dim_product,photos_qty,Cast to nullable INTEGER after validation
+olist_products_dataset.csv,product_weight_g,dim_product,weight_g,Cast to nullable INTEGER; do not impute missing values
+olist_products_dataset.csv,product_length_cm,dim_product,length_cm,Cast to nullable INTEGER; do not impute missing values
+olist_products_dataset.csv,product_height_cm,dim_product,height_cm,Cast to nullable INTEGER; do not impute missing values
+olist_products_dataset.csv,product_width_cm,dim_product,width_cm,Cast to nullable INTEGER; do not impute missing values
+olist_customers_dataset.csv,customer_id,dim_customer,customer_id,Preserve ID; assign warehouse surrogate customer_key
+olist_customers_dataset.csv,customer_unique_id,dim_customer,customer_unique_id,Preserve as non-unique customer grouping attribute
+olist_customers_dataset.csv,customer_zip_code_prefix,dim_customer,postal_prefix,Cast integer source to text; source may have dropped leading zero
+olist_customers_dataset.csv,customer_city,dim_customer,city,Preserve source city
+olist_customers_dataset.csv,customer_state,dim_customer,state_code,Preserve source state abbreviation
+olist_sellers_dataset.csv,seller_id,dim_seller,seller_id,Preserve ID; assign warehouse surrogate seller_key
+olist_sellers_dataset.csv,seller_zip_code_prefix,dim_seller,postal_prefix,Cast integer source to text; source may have dropped leading zero
+olist_sellers_dataset.csv,seller_city,dim_seller,city,Preserve source city
+olist_sellers_dataset.csv,seller_state,dim_seller,state_code,Preserve source state abbreviation
+olist_geolocation_dataset.csv,geolocation_zip_code_prefix,dim_geography,postal_prefix,Cast to text; deduplicate only deterministically in derived lookup and detect conflicting values
+olist_geolocation_dataset.csv,geolocation_city / geolocation_state,dim_geography,city / state_code,Resolve only when validated; don't select arbitrary row among conflicting prefix matches
+olist_geolocation_dataset.csv,geolocation_lat / geolocation_lng,dim_geography,latitude / longitude,Populate only when prefix match is unambiguous and validated
+IBGE Population API,municipality code/reference year/population,dim_geography,Not mapped in current schema,Do not load until reliable municipality-code crosswalk and time model are approved; preferably separate municipality-year fact
+olist_orders_dataset.csv,order_status,dim_order_status,status_code,Distinct observed status codes; label only if verified; assign surrogate status_key
+olist_order_items_dataset.csv,(order_id; order_item_id),fact_sales,order_id/order_item_id,Retain source pair as sales grain; zero duplicate candidate keys in Phase 1 snapshot
+olist_orders_dataset.csv,order_purchase_timestamp,fact_sales,date_key,Join to dim_date using parsed purchase DATE
+olist_order_items_dataset.csv,product_id,fact_sales,product_key,Lookup dim_product; unmatched/null uses unknown key 0 and quality log
+olist_orders_dataset.csv,customer_id,fact_sales,customer_key,Join order header to customer on customer_id; then lookup dim_customer; orphan check
+olist_order_items_dataset.csv,seller_id,fact_sales,seller_key,Lookup dim_seller; unmatched uses unknown key 0 and quality log
+olist_customers_dataset.csv,customer_zip_code_prefix / customer_city / customer_state,fact_sales,geography_key,Customer geography role; resolve against derived geography lookup; ambiguous/unmatched uses key 0
+olist_orders_dataset.csv,order_status,fact_sales,status_key,Lookup dim_order_status; unknown uses key 0
+olist_order_items_dataset.csv,No source quantity column,fact_sales,quantity,Set 1 per source row; do not imply unit quantity field existed
+olist_order_items_dataset.csv,price,fact_sales,price,"Cast DECIMAL(12,2); preserve source value"
+olist_order_items_dataset.csv,freight_value,fact_sales,freight_value,"Cast DECIMAL(12,2); preserve source value"
+Derived from order item,price + freight_value,fact_sales,revenue,"DECIMAL sum at row grain; gross item-plus-freight value, not profit"
+olist_order_payments_dataset.csv,(order_id; payment_sequential),fact_payment,order_id/payment_sequential,One row per source payment record; candidate key validated in Phase 1 snapshot
+olist_orders_dataset.csv,order_purchase_timestamp,fact_payment,date_key,Use order purchase date; payment timestamp unavailable
+olist_order_payments_dataset.csv,payment_type/payment_installments/payment_value,fact_payment,payment_type/payment_installments/payment_value,"Cast payment value to DECIMAL(12,2); retain payment grain"
+olist_order_reviews_dataset.csv,review source row, fact_review,review_key,Assign warehouse surrogate per loaded source record; review_id uniqueness not established
+olist_order_reviews_dataset.csv,review_creation_date,fact_review,review_date_key,Parse as DATE and lookup dim_date; invalid/missing maps unknown with exception log
+olist_orders_dataset.csv,customer_id/order_status,fact_payment and fact_review,customer_key/status_key,Resolve through order_id to order header then corresponding dimensions
+olist_order_reviews_dataset.csv,review_id/order_id/review_score/review_comment_title/review_comment_message,fact_review,review_id/order_id/review_score/review_comment_title/review_comment_message,Keep one row per source review row; nullable comment fields remain NULL

@@ -1,0 +1,489 @@
+{
+  "run_id": "20261218T131838383472Z_4f4eafa4",
+  "passed": true,
+  "errors": [],
+  "table_row_counts": {
+    "dim_date": 844,
+    "dim_product": 32952,
+    "dim_customer": 99442,
+    "dim_seller": 3096,
+    "dim_geography": 1193,
+    "dim_order_status": 9,
+    "fact_sales": 112650,
+    "fact_payment": 103886,
+    "fact_review": 99224
+  },
+  "fact_source_row_reconciliation": {
+    "fact_sales": {
+      "source_rows": 112650,
+      "warehouse_rows": 112650,
+      "delta": 0
+    },
+    "fact_payment": {
+      "source_rows": 103886,
+      "warehouse_rows": 103886,
+      "delta": 0
+    },
+    "fact_review": {
+      "source_rows": 99224,
+      "warehouse_rows": 99224,
+      "delta": 0
+    }
+  },
+  "source_to_warehouse_lineage": {
+    "olist_customers_dataset.csv": {
+      "source_rows": 99441,
+      "target": "dim_customer",
+      "target_rows_including_unknown_when_applicable": 99442,
+      "load_policy": "one Type 1 row per customer plus unknown member"
+    },
+    "olist_geolocation_dataset.csv": {
+      "source_rows": 1000163,
+      "target": "dim_geography",
+      "target_rows_including_unknown_when_applicable": 1193,
+      "load_policy": "distinct unambiguous postal-prefix locations plus unknown; ambiguous prefixes resolve to key 0"
+    },
+    "olist_order_items_dataset.csv": {
+      "source_rows": 112650,
+      "target": "fact_sales",
+      "target_rows_including_unknown_when_applicable": 112650,
+      "load_policy": "one row per source order item"
+    },
+    "olist_order_payments_dataset.csv": {
+      "source_rows": 103886,
+      "target": "fact_payment",
+      "target_rows_including_unknown_when_applicable": 103886,
+      "load_policy": "one row per payment sequence"
+    },
+    "olist_order_reviews_dataset.csv": {
+      "source_rows": 99224,
+      "target": "fact_review",
+      "target_rows_including_unknown_when_applicable": 99224,
+      "load_policy": "one row per source review record"
+    },
+    "olist_orders_dataset.csv": {
+      "source_rows": 99441,
+      "target": "conformed dimensions and fact lookups",
+      "target_rows_including_unknown_when_applicable": null,
+      "load_policy": "header source used to resolve dates, customer and status; no separate order fact"
+    },
+    "olist_products_dataset.csv": {
+      "source_rows": 32951,
+      "target": "dim_product",
+      "target_rows_including_unknown_when_applicable": 32952,
+      "load_policy": "one Type 1 row per product plus unknown member"
+    },
+    "olist_sellers_dataset.csv": {
+      "source_rows": 3095,
+      "target": "dim_seller",
+      "target_rows_including_unknown_when_applicable": 3096,
+      "load_policy": "one Type 1 row per seller plus unknown member"
+    },
+    "product_category_name_translation.csv": {
+      "source_rows": 71,
+      "target": "dim_product",
+      "target_rows_including_unknown_when_applicable": null,
+      "load_policy": "exact-key category attribute lookup; no standalone table"
+    },
+    "Nager.Date public holidays 2018": {
+      "source_rows": 14,
+      "target": "dim_date and warehouse_metadata",
+      "target_rows_including_unknown_when_applicable": 844,
+      "load_policy": "BR global holidays for 2018 only; coverage retained in metadata"
+    },
+    "IBGE SIDRA population 2018 state-level": {
+      "source_rows": 27,
+      "target": "not loaded",
+      "target_rows_including_unknown_when_applicable": 0,
+      "load_policy": "state-level source retained as run provenance; no city/postal mapping or target fact in approved design"
+    }
+  },
+  "fact_sales_unknown_geography_rows": 112372,
+  "fact_sales_unknown_geography_percent": 99.7532,
+  "surrogate_key_checks": {
+    "dim_date": {
+      "rows": 844,
+      "distinct_keys": 844
+    },
+    "dim_product": {
+      "rows": 32952,
+      "distinct_keys": 32952
+    },
+    "dim_customer": {
+      "rows": 99442,
+      "distinct_keys": 99442
+    },
+    "dim_seller": {
+      "rows": 3096,
+      "distinct_keys": 3096
+    },
+    "dim_geography": {
+      "rows": 1193,
+      "distinct_keys": 1193
+    },
+    "dim_order_status": {
+      "rows": 9,
+      "distinct_keys": 9
+    },
+    "fact_sales": {
+      "rows": 112650,
+      "distinct_keys": 112650
+    },
+    "fact_payment": {
+      "rows": 103886,
+      "distinct_keys": 103886
+    },
+    "fact_review": {
+      "rows": 99224,
+      "distinct_keys": 99224
+    }
+  },
+  "source_grain_checks": {
+    "fact_sales_source_grain_duplicate_rows": 0,
+    "fact_payment_source_grain_duplicate_rows": 0,
+    "fact_review_rows": 99224,
+    "fact_sales_wrong_quantity_rows": 0,
+    "fact_sales_revenue_formula_mismatch": 0
+  },
+  "foreign_key_orphans": {
+    "fact_sales.date_key->dim_date.date_key": 0,
+    "fact_sales.product_key->dim_product.product_key": 0,
+    "fact_sales.customer_key->dim_customer.customer_key": 0,
+    "fact_sales.seller_key->dim_seller.seller_key": 0,
+    "fact_sales.geography_key->dim_geography.geography_key": 0,
+    "fact_sales.status_key->dim_order_status.status_key": 0,
+    "fact_payment.date_key->dim_date.date_key": 0,
+    "fact_payment.customer_key->dim_customer.customer_key": 0,
+    "fact_payment.status_key->dim_order_status.status_key": 0,
+    "fact_review.review_date_key->dim_date.date_key": 0,
+    "fact_review.customer_key->dim_customer.customer_key": 0,
+    "fact_review.status_key->dim_order_status.status_key": 0
+  },
+  "unknown_member_key_zero_counts": {
+    "dim_date": 1,
+    "dim_product": 1,
+    "dim_customer": 1,
+    "dim_seller": 1,
+    "dim_geography": 1,
+    "dim_order_status": 1
+  },
+  "safe_fact_join_check": {
+    "sales_revenue_before_safe_order_aggregate_join": "15843553.24",
+    "sales_revenue_after_safe_order_aggregate_join": "15843553.24",
+    "item_rows_before_safe_order_aggregate_join": 112650,
+    "item_rows_after_safe_order_aggregate_join": 112650,
+    "totals_preserved": true,
+    "naive_direct_three_fact_join_rows": 117329,
+    "fact_sales_rows": 112650,
+    "naive_direct_join_would_multiply_rows": true,
+    "raw_fact_to_fact_join_used_for_measures": false
+  },
+  "schema": "sql/phase_3_4_schema.sql",
+  "database_path": "database/ecommerce_intelligence.duckdb",
+  "analytics": [
+    {
+      "query": "monthly_revenue_trend",
+      "status": "passed",
+      "result_rows": 24,
+      "sample_rows": [
+        [
+          2016,
+          9,
+          "September",
+          "354.75",
+          6,
+          3
+        ],
+        [
+          2016,
+          10,
+          "October",
+          "56808.84",
+          363,
+          308
+        ],
+        [
+          2016,
+          12,
+          "December",
+          "19.62",
+          1,
+          1
+        ],
+        [
+          2017,
+          1,
+          "January",
+          "137188.49",
+          955,
+          789
+        ],
+        [
+          2017,
+          2,
+          "February",
+          "286280.62",
+          1951,
+          1733
+        ]
+      ]
+    },
+    {
+      "query": "top_product_categories",
+      "status": "passed",
+      "result_rows": 10,
+      "sample_rows": [
+        [
+          "beleza_saude",
+          "health_beauty",
+          "1441248.07",
+          9670
+        ],
+        [
+          "relogios_presentes",
+          "watches_gifts",
+          "1305541.61",
+          5991
+        ],
+        [
+          "cama_mesa_banho",
+          "bed_bath_table",
+          "1241681.72",
+          11115
+        ],
+        [
+          "esporte_lazer",
+          "sports_leisure",
+          "1156656.48",
+          8641
+        ],
+        [
+          "informatica_acessorios",
+          "computers_accessories",
+          "1059272.40",
+          7827
+        ]
+      ]
+    },
+    {
+      "query": "sales_by_customer_state",
+      "status": "passed",
+      "result_rows": 23,
+      "sample_rows": [
+        [
+          "DF",
+          "12355.28",
+          83
+        ],
+        [
+          "PR",
+          "6811.46",
+          15
+        ],
+        [
+          "RS",
+          "2686.81",
+          18
+        ],
+        [
+          "CE",
+          "2671.43",
+          11
+        ],
+        [
+          "SP",
+          "2610.90",
+          23
+        ]
+      ]
+    },
+    {
+      "query": "customer_purchasing_behavior",
+      "status": "passed",
+      "result_rows": 20,
+      "sample_rows": [
+        [
+          "0a0a92112bd4c708ca5fde585afaa872",
+          "rio de janeiro",
+          "RJ",
+          1,
+          8,
+          "13664.08"
+        ],
+        [
+          "da122df9eeddfedc1dc1f5349a1a690c",
+          "araruama",
+          "RJ",
+          2,
+          2,
+          "7571.63"
+        ],
+        [
+          "763c8b1c9c68a0229c42c9fc6f662b93",
+          "vila velha",
+          "ES",
+          1,
+          4,
+          "7274.88"
+        ],
+        [
+          "dc4802a71eae9be1dd28f5d788ceb526",
+          "campo grande",
+          "MS",
+          1,
+          1,
+          "6929.31"
+        ],
+        [
+          "459bef486812aa25204be022145caa62",
+          "vitoria",
+          "ES",
+          1,
+          1,
+          "6922.21"
+        ]
+      ]
+    },
+    {
+      "query": "top_sellers_by_revenue",
+      "status": "passed",
+      "result_rows": 10,
+      "sample_rows": [
+        [
+          "4869f7a5dfa277a7dca6462dcf3b52b2",
+          "guariba",
+          "SP",
+          "249640.70",
+          1156
+        ],
+        [
+          "7c67e1448b00f6e969d365cea6b010ab",
+          "itaquaquecetuba",
+          "SP",
+          "239536.44",
+          1364
+        ],
+        [
+          "53243585a1d6dc2643021fd1853d8905",
+          "lauro de freitas",
+          "BA",
+          "235856.68",
+          410
+        ],
+        [
+          "4a3ca9315b744ce9f8e9374361493884",
+          "ibitinga",
+          "SP",
+          "235539.96",
+          1987
+        ],
+        [
+          "fa1c13f2614d7b5c4749cbc52fecda94",
+          "sumare",
+          "SP",
+          "204084.73",
+          586
+        ]
+      ]
+    },
+    {
+      "query": "holiday_vs_non_holiday_sales",
+      "status": "passed",
+      "result_rows": 3,
+      "sample_rows": [
+        [
+          "Unknown",
+          "7199855.64",
+          51234,
+          44891
+        ],
+        [
+          "false",
+          "8430042.87",
+          59813,
+          52349
+        ],
+        [
+          "true",
+          "213654.73",
+          1603,
+          1426
+        ]
+      ]
+    },
+    {
+      "query": "order_status_distribution",
+      "status": "passed",
+      "result_rows": 7,
+      "sample_rows": [
+        [
+          "delivered",
+          96478,
+          "15419773.75"
+        ],
+        [
+          "shipped",
+          1106,
+          "177129.34"
+        ],
+        [
+          "canceled",
+          461,
+          "105885.72"
+        ],
+        [
+          "invoiced",
+          312,
+          "68988.75"
+        ],
+        [
+          "processing",
+          301,
+          "69394.11"
+        ]
+      ]
+    },
+    {
+      "query": "review_score_analysis",
+      "status": "passed",
+      "result_rows": 114,
+      "sample_rows": [
+        [
+          2016,
+          10,
+          1,
+          25,
+          25
+        ],
+        [
+          2016,
+          10,
+          2,
+          4,
+          4
+        ],
+        [
+          2016,
+          10,
+          3,
+          13,
+          13
+        ],
+        [
+          2016,
+          10,
+          4,
+          31,
+          31
+        ],
+        [
+          2016,
+          10,
+          5,
+          106,
+          104
+        ]
+      ]
+    }
+  ]
+}

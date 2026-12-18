@@ -1,0 +1,29 @@
+# Python and local settings
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+*.log
+*.duckdb*
+*.db
+*.sqlite*
+*.zip
+*.docx
+*.pdf
+
+# Source datasets and generated files
+/data/raw/**/*.csv
+/data/raw/**/*.json
+/data/processed/*
+/data/quarantine/*
+/data/staging/phase_*/
+!/data/**/.gitkeep
+/exports/
+/reports/olap/
+/documentation/phase_3_3_transformation_report_*.md
