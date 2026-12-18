@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketLens • ภาพรวมธุรกิจอีคอมเมิร์ซ</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133731;--sub:#516961;--line:#dce6e2;--accent:#08755f;--paper:#f5f8f6}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 "Segoe UI",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103a32;color:white}
+.wrap{width:min(1200px,92%);margin:auto}
+.top,.brand,nav,.intro,.filters,.row,.between{display:flex;align-items:center}
+.top,.intro,.between{justify-content:space-between;gap:16px}
+.top{min-height:76px}
+.brand{font:bold 25px Arial;letter-spacing:-1px;gap:10px}
+nav{gap:5px}
+button,select{font:inherit;cursor:pointer}
+nav button{color:#cce1d8;background:none;padding:10px 16px;border:0;border-radius:9px}
+nav button:hover,nav [aria-pressed=true]{background:#285348;color:white}
+nav [aria-pressed=true]{box-shadow:inset 0 -3px #a4e9b4}
+main.wrap{margin:30px auto}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.4;letter-spacing:-.6px}h2{font-size:18px}
+.sub,small,footer,label{color:var(--sub);font-size:13px}
+.sub{margin:4px 0}
+.filters{gap:12px;align-items:end}
+select,.btn{border:1px solid #cbdad4;border-radius:8px;background:white;color:var(--ink);padding:8px 12px;height:43px;display:block;font-size:14px}
+select{margin-top:4px;min-width:112px}
+.btn:hover{background:#ebf5ee}
+.cards,.grid{display:grid;gap:16px;margin:20px 0}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card,article{border:1px solid var(--line);background:white;border-radius:16px;padding:21px 23px;min-width:0;box-shadow:0 3px 8px #122e2503}
+.card:first-child{background:#105544;color:white;border-color:#105544}
+.card:first-child small{color:#c1ebd8}
+.card b{display:block;line-height:1.45;font-size:clamp(21px,2.12vw,31px);letter-spacing:-.6px;margin:5px 0;overflow-wrap:anywhere}
+.card small{display:block}
+.grid{grid-template-columns:1fr 1fr}
+.overview{grid-template-columns:1.75fr 1fr}
+.full{grid-column:1/-1}
+.plot{position:relative;margin:15px 0 0;height:285px}
+.plot svg{width:100%;height:100%;display:block;overflow:visible}
+.tip{position:absolute;top:0;background:var(--ink);color:white;font-size:13px;padding:8px 12px;border-radius:9px;pointer-events:none;z-index:1;white-space:nowrap}
+.bars{display:grid;gap:13px;margin-top:17px}
+.bars .between{font-size:14px;gap:8px}
+.bars span:first-child{overflow-wrap:anywhere}
+.track{height:8px;border-radius:6px;background:#edf3f0;margin-top:5px}
+.track i{display:block;background:#38977e;height:100%;border-radius:6px}
+.bars>div:first-child i{background:#096650}
+.callout{background:#e4f2e9;border-radius:10px;padding:14px 18px;line-height:1.7}
+.caution{background:#fff2d7;color:#734b14}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:14px}
+td,th{padding:10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f3f8f5}
+td:first-child,th:first-child{text-align:left}
+.scroll{overflow:auto;max-height:430px}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:bold}
+footer{border-top:1px solid var(--line);padding:20px 0 34px}
+a{color:var(--accent)}
+.empty{margin:26px 0;color:var(--sub)}
+@media(max-width:990px){
+.top{flex-direction:column;align-items:start;padding:17px 0 10px;gap:10px}
+.intro{align-items:start;flex-direction:column}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card b{font-size:26px}
+.overview{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+nav{width:100%;display:grid;grid-template-columns:1fr 1fr}
+nav button{padding:8px 3px;font-size:14px}
+main.wrap{margin:20px auto}h1{font-size:25px}
+.filters{width:100%;gap:8px;flex-wrap:wrap}label{flex:1}select{width:100%;min-width:85px;padding:6px}
+.grid{grid-template-columns:minmax(0,1fr)}.cards,.grid{gap:10px;margin:14px 0}
+article{padding:16px}.card{padding:12px}.card b{font-size:clamp(16px,4.5vw,22px);letter-spacing:-.5px}
+.card small{font-size:12px}.plot{height:235px}.between{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:350px){.cards{grid-template-columns:1fr}}
+@media print{header,.filters,.btn{display:none}article,.card{break-inside:avoid}.scroll{max-height:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="#a4e9b4" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="13"/><path d="M27 27L36 36M11 21v-4m6 4V11m6 10v-7"/></svg>MarketLens</div>
+<nav aria-label="หน้าแดชบอร์ด"><button>ภาพรวม</button><button>ยอดขายและสินค้า</button><button>ลูกค้าและผู้ขาย</button><button>พื้นที่และคุณภาพข้อมูล</button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><h1 id="heading"></h1><p class="sub">Olist ประเทศบราซิล · ก.ย. 2016 – ต.ค. 2018 · สกุลเงิน BRL</p></div>
+<div class="filters">
+<label>ปีข้อมูล<select id="yr"><option value="*">ทุกปี</option></select></label>
+<label>สถานะคำสั่งซื้อ<select id="st"><option value="*">ทุกสถานะ</option></select></label>
+<button class="btn" id="reset">ล้างตัวกรอง</button></div>
+</div>
+<div id="kpis" class="cards" aria-live="polite"></div>
+<div id="panels"></div>
+</main>
+<footer class="wrap">
+<p>ยอดรวมคือราคาสินค้าบวกค่าขนส่ง รวมสถานะที่เลือก ยอดขายและการชำระใช้วันซื้อ ส่วนคะแนนใช้วันสร้างรีวิว</p>
+<p>ข้อมูลสรุปจาก <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · <a href="https://github.com/ratchatapanla/MarketLens">โค้ดโครงการ CS443</a></p>
+</footer>
+<script>
+const data=__MARKETLENS__;
+const $=id=>document.getElementById(id);
+const yr=$('yr'),st=$('st'),nav=[...document.querySelectorAll('nav button')];
+const labels={approved:'อนุมัติแล้ว',delivered:'ส่งสำเร็จ',invoiced:'ออกใบแจ้งหนี้',canceled:'ยกเลิก',shipped:'กำลังจัดส่ง',processing:'กำลังดำเนินการ',unavailable:'สินค้าไม่พร้อม',credit_card:'บัตรเครดิต',debit_card:'บัตรเดบิต',voucher:'คูปอง',boleto:'Boleto',not_defined:'ไม่ระบุ'};
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const name=x=>esc(labels[x]||String(x).replaceAll('_',' '));
+const num=(x,n=0)=>x.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const money=x=>num(x,2);
+const percent=(x,n)=>n?num(100*x/n,2)+'%':'—';
+const months='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split(' ');
+const date=r=>months[r[1]-1]+' '+r[0];
+const empty='<p class="empty">ไม่มีข้อมูลสำหรับตัวกรองนี้</p>';
+const panel=(title,desc,body,cls='')=>'<article class="'+cls+'"><h2>'+title+'</h2><p class="sub">'+desc+'</p>'+body+'</article>';
+function bars(rows,format=money,base=1){
+ if(!rows.length)return empty;
+ const peak=Math.max(...rows.map(r=>r[1]),base);
+ return '<div class="bars">'+rows.map(([k,v])=>'<div><div class="between"><span>'+name(k)+'</span><b>'+format(v)+'</b></div><div class="track"><i style="width:'+v/peak*100+'%"></i></div></div>').join('')+'</div>';
+}
+function table(rows,titles){
+ return '<div class="scroll"><table><thead><tr>'+titles.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+name(r[0])+'</td><td>'+money(r[1])+'</td><td>'+num(r[2])+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function trend(rows){
+ const box=$('plot');
+ if(!box||!rows.length)return;
+ const w=box.clientWidth,h=box.clientHeight,L=56,R=w-14,B=h-36,T=16;
+ const max=Math.max(...rows.map(r=>r[2]),1);
+ const unit=10**(Math.floor(Math.log10(max))-1),top=Math.ceil(max/(4*unit))*4*unit;
+ const index=r=>r[0]*12+r[1];
+ const span=index(rows.at(-1))-index(rows[0]);
+ const x=i=>span?L+(R-L)*(index(rows[i])-index(rows[0]))/span:(L+R)/2;
+ const y=v=>B-(B-T)*v/top;
+ const path=rows.map((r,i)=>x(i)+','+y(r[2])).join(' ');
+ let svg='<svg role="img" aria-label="กราฟยอดรวมรายเดือน หน่วย BRL"><defs><linearGradient id="grad" x2="0%" y2="100%"><stop stop-color="#30aa81" stop-opacity=".36"/><stop offset="1" stop-color="#30aa81" stop-opacity=".02"/></linearGradient></defs>';
+ for(let i=0;i<5;i++){
+  const v=i*top/4,Y=y(v);
+  svg+='<path d="M'+L+' '+Y+'H'+R+'" stroke="#dfeae5"/><text x="'+(L-9)+'" y="'+(Y+4)+'" font-size="11" fill="#49655e" text-anchor="end">'+new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(v)+'</text>';
+ }
+ svg+='<polygon points="'+x(0)+','+B+' '+path+' '+x(rows.length-1)+','+B+'" fill="url(#grad)"/><polyline points="'+path+'" stroke="#08755f" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+ const ticks=Math.max(2,Math.min(rows.length,Math.floor((R-L)/93)));
+ const ticksAt=new Set(Array.from({length:ticks},(_,i)=>Math.round((rows.length-1)*i/(ticks-1))));
+ rows.forEach((r,i)=>{
+  if(ticksAt.has(i))svg+='<text x="'+x(i)+'" y="'+(B+23)+'" text-anchor="'+(rows.length>1&&i===rows.length-1?'end':'middle')+'" font-size="11" fill="#506861">'+date(r)+'</text>';
+  svg+='<circle cx="'+x(i)+'" cy="'+y(r[2])+'" r="4" stroke="white" stroke-width="1.5" fill="#08755f"/>';
+ });
+ box.innerHTML=svg+'</svg><div class="tip" hidden></div>';
+ const tip=box.lastChild;
+ box.onpointermove=box.onclick=e=>{
+  const pos=e.clientX-box.getBoundingClientRect().left;
+  const i=rows.reduce((best,r,k)=>Math.abs(x(k)-pos)<Math.abs(x(best)-pos)?k:best,0);
+  tip.innerHTML=date(rows[i])+'<br>'+money(rows[i][2])+' BRL<br>'+num(rows[i][3])+' คำสั่งซื้อ';
+  tip.hidden=false;
+  tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,x(i)-tip.offsetWidth/2))+'px';
+ };
+ box.onpointerleave=()=>tip.hidden=true;
+}
+let active=0;
+const current=()=>data.results[yr.value+':'+st.value];
+function render(){
+ const d=current(),[orders,total,items,unknown,customers]=d.kpi,[score,ratings,missing]=d.rating;
+ nav.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
+ $('heading').textContent=['ภาพรวมธุรกิจ','ยอดขายและสินค้า','ลูกค้าและผู้ขาย','พื้นที่และคุณภาพข้อมูล'][active];
+ $('kpis').innerHTML=[['ยอดรวม (BRL)',money(total),'รวมค่าขนส่ง'],['คำสั่งซื้อ',num(orders),num(items)+' รายการสินค้า'],['ยอดเฉลี่ยต่อคำสั่งซื้อ',orders?money(total/orders):'—','BRL ต่อคำสั่งซื้อ'],['คะแนนรีวิวเฉลี่ย',score==null?'—':money(score)+' / 5',num(ratings)+' รีวิว']].map(([k,v,h])=>'<div class="card"><small>'+k+'</small><b>'+v+'</b><small>'+h+'</small></div>').join('');
+ const best=d.months.slice().sort((a,b)=>b[2]-a[2])[0];
+ const note=best?'ยอดสูงสุดในช่วงที่เลือก <b>'+date(best)+' · '+money(best[2])+' BRL</b>':'';
+ const category=panel('หมวดสินค้าขายดี','เรียงตามยอดรวม (BRL)',bars(d.categories.slice(0,active?10:5)));
+ const timeline=panel('ยอดรวมรายเดือน','BRL เฉพาะเดือนที่มีรายการขาย',best?'<div class="plot" id="plot"></div><p class="callout">'+note+'</p><details><summary>ตารางรายเดือน</summary>'+table(d.months.map(r=>[date(r),r[2],r[3]]),['เดือน','ยอดรวม (BRL)','คำสั่งซื้อ'])+'</details>':empty);
+ const status=panel('สถานะคำสั่งซื้อ','จำนวนคำสั่งซื้อไม่ซ้ำ',bars(d.statuses.map(r=>[r[0],r[2]]).sort((a,b)=>b[1]-a[1]),n=>num(n)));
+ const ratingsPanel=panel('คะแนนรีวิว','จำนวนรีวิวตามคะแนน',bars(d.reviews.map(r=>[r[0]+' ดาว',r[1]]),n=>num(n)));
+ let body='';
+ if(active===0){
+  body=timeline+category+status+ratingsPanel;
+ }else if(active===1){
+  body=category+status+panel('รายละเอียดตามหมวด','คำสั่งซื้อเดียวกันอาจมีหลายหมวด จึงไม่ควรรวมจำนวนคำสั่งซื้อข้ามแถว',d.categories.length?'<button id="export" class="btn">ดาวน์โหลด CSV</button>'+table(d.categories,['หมวดสินค้า','ยอดรวม (BRL)','คำสั่งซื้อ']):empty,'full');
+ }else if(active===2){
+  body=panel('ความถี่ในการซื้อ','ลูกค้า '+num(customers)+' ราย แยกตามจำนวนครั้งที่สั่งซื้อ',bars(d.freq,n=>num(n)))+
+   panel('ผู้ขายยอดสูงสุด','อันดับผู้ขายและรัฐของผู้ขาย · BRL',bars(d.sellers.map(([k,v],i)=>['อันดับ '+(i+1)+' · '+k,v])))+
+   ratingsPanel+panel('วิธีชำระเงิน','ยอดชำระ (BRL) ตามวันที่ซื้อ',bars(d.payments));
+ }else{
+  body=panel('ยอดขายตามรัฐของลูกค้า','10 อันดับแรกจากที่อยู่ใน dim_customer · BRL',bars(d.states.slice(0,10)))+
+   panel('ความครบถ้วนของข้อมูล','ประเมินจากรายการในช่วงที่เลือก',bars([...(items?[['ระบุพิกัดได้',(items-unknown)/items*100]]:[]),...(ratings?[['มีข้อความรีวิว',(ratings-missing)/ratings*100]]:[])],v=>num(v,2)+'%',100)+
+   '<p class="callout caution" style="margin-top:22px">ระบุพิกัดไม่ได้ '+num(unknown)+' จาก '+num(items)+' รายการ ('+percent(unknown,items)+') จึงใช้รัฐจากที่อยู่ลูกค้าโดยตรงในการเปรียบเทียบยอดขาย</p><p style="margin-top:14px">ไม่มีข้อความรีวิว '+num(missing)+' จาก '+num(ratings)+' รีวิว</p>')+
+   panel('รายละเอียดรายรัฐ','อ้างอิงตามรัฐของลูกค้า',d.states.length?table(d.states,['รัฐ','ยอดรวม (BRL)','คำสั่งซื้อ']):empty,'full');
+ }
+ $('panels').innerHTML=(!items?'<p class="callout caution">ไม่พบรายการขายในช่วงนี้ ลองเปลี่ยนปีหรือสถานะคำสั่งซื้อ</p>':'')+'<div class="grid '+(active===0?'overview':'')+'">'+body+'</div><p class="sub">ข้อมูลปี 2016 และ 2018 ไม่ครบปี เดือนกันยายน 2018 มีเพียง 1 รายการขาย ควรเทียบช่วงเวลาที่มีข้อมูลเท่ากัน</p>';
+ trend(d.months);
+ if($('export'))$('export').onclick=()=>{
+  const csv=['category,gross_brl,orders',...d.categories.map(([k,v,n])=>'"'+String(k).replaceAll('"','""')+'",'+v.toFixed(2)+','+n)].join('\r\n');
+  const link=document.createElement('a');link.download='MarketLens-categories.csv';
+  link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+ };
+}
+for(const y of data.years)yr.add(new Option(y,y));
+for(const s of data.statuses)st.add(new Option(labels[s]||s,s));
+nav.forEach((button,i)=>button.onclick=()=>{active=i;render()});
+$('reset').onclick=()=>{yr.value=st.value='*';render()};
+yr.onchange=st.onchange=render;
+window.addEventListener('resize',()=>trend(current().months));
+render();
+</script>
+</body></html>

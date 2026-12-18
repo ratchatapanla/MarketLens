@@ -1,5 +1,11 @@
 ﻿# MarketLens | CS443
 
+[เปิด Dashboard บน GitHub Pages](https://ratchatapanla.github.io/MarketLens/) หรือเปิด `docs/index.html` ได้โดยตรงโดยไม่ต้องติดตั้ง Python
+
+เวอร์ชัน HTML แสดงข้อมูลสรุปตามปีและสถานะคำสั่งซื้อ ใช้รัฐจากข้อมูลลูกค้าโดยตรง และดาวน์โหลดตารางหมวดสินค้าเป็น CSV ได้ หลังสร้างฐานข้อมูลใหม่ให้รัน `python -m dashboard.export_html` เพื่อสร้าง HTML ใหม่ก่อนเผยแพร่
+
+## การใช้งานแบบ Streamlit และการสร้างฐานข้อมูล
+
 ใช้ Python 3.11 บน Windows เปิด PowerShell ในโฟลเดอร์นี้ ปิด Dashboard ก่อนสร้างฐานข้อมูลใหม่
 
 ### เตรียมข้อมูลเมื่อใช้ Git
